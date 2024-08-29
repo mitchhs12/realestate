@@ -19,51 +19,52 @@ const authClient = ExternalAccountClient.fromJSON({
   token_url: "https://sts.googleapis.com/v1/token",
   service_account_impersonation_url: `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${GCP_SERVICE_ACCOUNT_EMAIL}:generateAccessToken`,
   subject_token_supplier: {
-    // Use the Vercel OIDC token as the subject token
     getSubjectToken: getVercelOidcToken,
   },
 });
 
-// Instantiates a client
-const translationClient = new TranslationServiceClient({
-  project: GCP_PROJECT_ID,
-  location: "global",
-  googleAuthOptions: {
-    authClient,
-    projectId: GCP_PROJECT_ID,
-  },
-});
+if (!authClient) {
+  throw new Error("Failed to create authClient");
+}
+
+const translationClient = new TranslationServiceClient({ authClient: authClient });
 
 export async function POST(req: NextRequest) {
   try {
-    const { text } = await req.json();
+    const { title, municipality, description, target } = await req.json();
 
-    if (!text) {
-      return NextResponse.json({ error: "Text is required" }, { status: 400 });
+    if (!title) {
+      return NextResponse.json({ error: "Title is required" }, { status: 400 });
+    } else if (!description) {
+      return NextResponse.json({ error: "Description is required" }, { status: 400 });
+    } else if (!municipality) {
+      return NextResponse.json({ error: "Municipality is required" }, { status: 400 });
+    } else if (!target) {
+      return NextResponse.json({ error: "Target language is required" }, { status: 400 });
     }
-
-    const projectId = "vivaideal";
-    const location = "global";
 
     // Construct request
     const request = {
-      parent: `projects/${projectId}/locations/${location}`,
-      content: text,
+      parent: `projects/${GCP_PROJECT_ID}/locations/global`,
+      contents: [title, municipality, description],
+      mimeType: "text/plain",
+      sourceLanguageCode: "en",
+      targetLanguageCode: target,
     };
 
-    console.log("request", request);
-    const [response] = await translationClient.detectLanguage(request);
+    const [response] = await translationClient.translateText(request);
 
-    if (!response.languages) {
-      return NextResponse.json({ error: "No languages detected" }, { status: 400 });
+    if (!response.translations) {
+      return NextResponse.json({ error: "Failed to translate text" }, { status: 500 });
     }
 
-    const detectedLanguages = response.languages.map((language) => ({
-      languageCode: language.languageCode,
-      confidence: language.confidence,
-    }));
+    const responseObj = {
+      title: response.translations[0].translatedText,
+      municipality: response.translations[1].translatedText,
+      description: response.translations[2].translatedText,
+    };
 
-    return NextResponse.json({ detectedLanguages }, { status: 200 });
+    return NextResponse.json(responseObj, { status: 200 });
   } catch (error) {
     console.error("Error detecting language:", error);
     return NextResponse.json({ error: "Failed to detect language" }, { status: 500 });
