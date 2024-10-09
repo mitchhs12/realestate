@@ -1,7 +1,7 @@
 import { poppins } from "@/app/[locale]/fonts";
 import { getScopedI18n } from "@/locales/server";
 
-export default async function ArticlesTitle({ locale }: { locale: string }) {
+export default async function DataTitle({ locale }: { locale: string }) {
   const t = await getScopedI18n("data");
   const title = t("title");
 
