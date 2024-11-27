@@ -2,8 +2,7 @@ import Image from "next/image";
 import { setStaticParamsLocale } from "next-international/server";
 import { LanguageType } from "@/lib/validations";
 
-import PricingTitle from "@/components/StartPageContent/Title";
-import PricingPageContent from "@/components/StartPageContent";
+import StartPageContent from "@/components/StartPageContent";
 
 import { languages } from "@/lib/validations";
 import { Metadata } from "next";
@@ -283,34 +282,18 @@ export default async function Page({ params: { locale } }: { params: { locale: L
     sellersText: billing("sellers"),
   };
 
+  const redirectUrl =
+    process.env.NODE_ENV === "development"
+      ? `http://localhost:3000/start`
+      : `https://www.vivaideal.com/${locale}/start`;
+
   return (
     <div className="flex flex-col h-full w-full items-center">
-      <div className="relative h-[20vh] flex w-full">
-        <Image
-          src={`${process.env.NEXT_PUBLIC_AWS_CLOUDFRONT_URL}/home/banners/banner3.webp`}
-          alt="background"
-          fill={true}
-          style={{ objectFit: "cover" }}
-          quality={70}
-          priority={true}
-          sizes="(max-width: 400px) 400px,
-        (max-width: 510px) 510px,
-        (max-width: 768px) 768px, 
-        (max-width: 1024px) 1024px, 
-        (max-width: 1280px) 1280px, 
-        (max-width: 1536px) 1536px,
-        (max-width: 1920px) 1920px,
-        100vw"
-          className="-z-10 opacity-30 dark:opacity-20"
-        />
-        <PricingTitle locale={locale} />
-      </div>
-
-      <PricingPageContent
-        locale={locale}
+      <StartPageContent
         sellerObject={sellerObject}
         buyerObject={buyerObject}
         billingText={billingText}
+        redirectUrl={redirectUrl}
       />
     </div>
   );
