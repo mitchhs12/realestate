@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f4">
+  <meta name="description" content="Mitchell Spencer’s interactive portfolio demonstration of Viva Ideal, a former Latin American real estate marketplace.">
+  <title>Viva Ideal · Real estate marketplace by Mitchell Spencer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="search.js"></script>
+  <script defer src="listings.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell bar">
+      <a href="#top" aria-label="Viva Ideal home"><img class="brand" src="../../public/Logo.png" width="1969" height="446" alt="Viva Ideal"></a>
+      <nav aria-label="Project sections">
+        <a href="#explore">Property search</a>
+        <a href="#engineering">Engineering</a>
+      </nav>
+      <span class="archive">Offline demo</span>
+    </div>
+  </header>
+  <main class="shell" id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="kicker">Latin America <span>/</span> Real estate</p>
+        <h1 id="title">Finding a home<br>across <em>borders.</em></h1>
+        <p class="lead">I built Viva Ideal for people buying a home in Latin America from abroad. Search in your currency and compare a property photo with an AI redesign.</p>
+        <a class="primary" href="#explore">Explore sample homes <span aria-hidden="true">↓</span></a>
+        <p class="byline">Mitchell Spencer <span>·</span> Founder &amp; Software Engineer</p>
+      </div>
+      <figure class="visual">
+        <div class="compare" id="compare">
+          <img class="concept" src="assets/room-concept.jpg" alt="AI concept with grey upholstered furniture, a lighter kitchen and a wooden coffee table." width="662" height="461">
+          <img class="original" src="assets/room-original.jpg" alt="Original living room with wicker furniture, yellow cushions and stairs at the back." width="593" height="438">
+          <span class="photo-tag before">Original</span>
+          <span class="photo-tag after">AI concept</span>
+          <span class="divider" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="m14 14-6 6 6 6M26 14l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+          </span>
+          <input id="split" type="range" min="0" max="100" value="45" aria-label="Original photo visible" aria-valuetext="45% original photo, 55% AI concept">
+        </div>
+        <figcaption>
+          <div class="choices" role="group" aria-label="Choose a design comparison">
+            <button type="button" aria-pressed="true" data-scene="room">Living room</button>
+            <button type="button" aria-pressed="false" data-scene="exterior">Exterior</button>
+          </div>
+          <span>Drag to compare the images from Viva Ideal’s original brochure.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="explore" aria-labelledby="search-title">
+      <div class="section-title">
+        <div>
+          <p class="kicker">Interactive demo <span>/</span> Sample data</p>
+          <h2 id="search-title">Search for a home</h2>
+        </div>
+        <p>This reconstruction uses fictional listings, fixed exchange rates and a schematic map.</p>
+      </div>
+      <noscript>Enable JavaScript to try the local search and room comparison.</noscript>
+      <div class="search-panel">
+        <form id="filters" class="filters">
+          <label>City
+            <select id="city">
+              <option value="Lima">Lima, Peru</option>
+              <option value="Bogotá">Bogotá, Colombia</option>
+              <option value="Cusco">Cusco, Peru</option>
+            </select>
+          </label>
+          <label>Display currency
+            <select id="currency">
+              <option value="USD">US dollar · USD</option>
+              <option value="PEN">Peruvian sol · PEN</option>
+              <option value="COP">Colombian peso · COP</option>
+            </select>
+          </label>
+          <label>Maximum price
+            <select id="budget">
+              <option value="">Any price</option>
+              <option value="100000">USD 100,000</option>
+              <option value="150000">USD 150,000</option>
+              <option value="170000">USD 170,000</option>
+              <option value="200000">USD 200,000</option>
+              <option value="250000">USD 250,000</option>
+            </select>
+          </label>
+          <label>Bedrooms
+            <select id="beds">
+              <option value="0">Any count</option>
+              <option value="1">1 or more</option>
+              <option value="2">2 or more</option>
+              <option value="3">3 or more</option>
+              <option value="4">4 or more</option>
+            </select>
+          </label>
+          <button type="reset" class="text-button">Reset</button>
+        </form>
+        <div class="workspace">
+          <div class="map-block">
+            <div class="map" id="map" data-city="Lima" role="group" aria-label="Schematic area of Lima">
+              <svg class="roads" viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <pattern id="blocks" width="73" height="62" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+                    <rect width="73" height="62" fill="#ecefe7"/>
+                    <path d="M0 0H73V62H0ZM0 32H73M34 32V62M56 0V32" stroke="#fff" fill="none" stroke-width="2.6"/>
+                  </pattern>
+                </defs>
+                <rect width="640" height="400" fill="url(#blocks)"/>
+                <g fill="#cee4c4">
+                  <path d="M78 92l68-30 21 47-68 30zM400 96l59-26 12 24-60 26zM543 225l70-31 20 44-70 31zM220 280l38-17 27 60-38 17z"/>
+                  <path class="highland" d="M440 0 Q500 28 462 68T520 135Q618 178 543 240T540 400H640V0Z"/>
+                </g>
+                <g fill="none" stroke="#fff" stroke-width="7">
+                  <path d="M0 238L240 130Q310 64 342 18L372-12 M172-40L277 194Q307 244 409 260L561 433"/>
+                  <path d="M80 290L370 161L637 43 M0 50L176-25 M109 400L654 158 M316 420L651 272"/>
+                  <path d="M373 -50L497 227L571 392 M179 112L211 68L329 25L445 26L640 128"/>
+                </g>
+                <path d="M73-10L171 209Q200 255 302 297L352 420" stroke="#ebcb84" stroke-width="7" fill="none"/>
+                <path class="river" d="M-20 37Q167 133 160 213T364 317Q421 296 470 403" stroke="#9bcace" stroke-width="15" fill="none"/>
+                <path class="sea" d="M0 44L91 197Q126 235 219 283L302 410H0Z" fill="#bbdfe0" stroke="#f6eac7" stroke-width="9"/>
+              </svg>
+              <div class="pins" id="pins"></div>
+              <span id="map-name">Lima</span>
+              <small class="legend">Schematic map</small>
+            </div>
+            <div class="map-help">
+              <p id="selection" aria-live="polite"></p>
+              <p id="map-tip">Choose a marker or a home to locate it.</p>
+            </div>
+          </div>
+          <div class="results">
+            <div class="results-title">
+              <h3 id="matches" aria-live="polite"></h3>
+              <button id="sort" type="button" aria-label="Sort prices from highest to lowest">Price ↑</button>
+            </div>
+            <div id="homes" role="group" aria-label="Matching sample homes"></div>
+          </div>
+        </div>
+      </div>
+      <p id="rates" class="note"></p>
+    </section>
+
+    <section id="engineering" aria-labelledby="engineering-title">
+      <div class="section-title">
+        <div>
+          <p class="kicker">Engineering notes</p>
+          <h2 id="engineering-title">Building Viva Ideal</h2>
+        </div>
+        <p>Viva Ideal was a six-month startup. This preview recreates two parts of the marketplace and runs entirely on your device.</p>
+      </div>
+      <div class="notes">
+        <article><h3>Searching across currencies</h3>
+          <p>Set a USD 170,000 limit, then switch to soles. The same homes stay in budget because the demo compares unrounded dollar values. The original application stored a USD snapshot with each listing.</p>
+        </article>
+        <article><h3>Keeping the map readable</h3>
+          <p>The original map indexed listing coordinates with Supercluster. This demo groups nearby points in a grid. Click a group twice to move from one listing to the next.</p>
+        </article>
+        <article><h3>One credit per property</h3>
+          <p>In the original application, a buyer could reopen a seller’s contact details without spending another credit. A unique buyer and property pair in PostgreSQL recorded each unlock.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell"><span>Viva Ideal · Mitchell Spencer</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

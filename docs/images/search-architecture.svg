@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="384" viewBox="0 0 1040 384" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Viva Ideal search architecture</title>
+  <desc id="chart-desc">Next.js server actions use Prisma and PostgreSQL. Filtered GeoJSON feeds a Supercluster index in the browser for the map. A separate query uses the visible bounds and room filters to refresh the listing cards.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="8" markerHeight="8" refX="10" refY="6" orient="auto">
+      <path fill="#208461" d="M0 0 12 6 0 12 3 6z"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill:#143d32 }
+      .section { font-weight:700; font-size:15px; letter-spacing:2px; fill:#35745c }
+      .name { font-weight:650; font-size:24px }
+      .line { font-size:19px; fill:#426458 }
+      .white { fill:white }
+      .green { fill:#c5f3d8 }
+      .box { fill:white; stroke:#c2dace; stroke-width:1.5 }
+      .end { fill:#dbf2e3; stroke:#a1d0b4; stroke-width:1.5 }
+      .flow { stroke:#208461; stroke-width:2.5; fill:none; marker-end:url(#arrow) }
+      .glyph { stroke-linecap:round; stroke-linejoin:round; stroke-width:2.6; fill:none }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1038" height="382" rx="18" fill="#f7faf6" stroke="#cadfd4"/>
+  <text x="36" y="48" class="section">DATA</text>
+  <text x="352" y="48" class="section">NEXT.JS SERVER ACTIONS</text>
+  <text x="734" y="48" class="section">BROWSER</text>
+  <rect x="36" y="110" width="246" height="196" rx="15" fill="#143e32"/>
+  <g class="glyph" stroke="#adebc9" transform="translate(62 137)">
+    <ellipse cx="22" cy="8" rx="21" ry="7"/>
+    <path d="M1 8v28c0 10 42 10 42 0V8M1 22c0 10 42 10 42 0"/>
+  </g>
+  <text x="61" y="223" class="name white">PostgreSQL</text>
+  <text x="61" y="254" class="line green">Listings on Neon</text>
+  <text x="61" y="280" class="line green">via Prisma</text>
+  <path class="flow" d="M282 208h32v-65q0-10 10-10h22"/>
+  <path class="flow" d="M314 208v65q0 10 10 10h22"/>
+  <rect x="352" y="70" width="311" height="126" rx="14" class="box"/>
+  <text class="name" x="375" y="107">Filtered GeoJSON</text>
+  <text class="line" x="375" y="139">Price, type and features</text>
+  <text class="line" x="375" y="166">across active listings</text>
+  <rect x="352" y="220" width="311" height="126" rx="14" class="box"/>
+  <text class="name" x="375" y="257">Viewport query</text>
+  <text class="line" x="375" y="289">Same filters plus map</text>
+  <text class="line" x="375" y="316">bounds and room counts</text>
+  <path class="flow" d="M663 133h65"/>
+  <path class="flow" d="M663 283h65"/>
+  <rect x="734" y="70" width="270" height="126" rx="14" class="end"/>
+  <text class="name" x="756" y="107">Map markers</text>
+  <g class="glyph" stroke="#167453" transform="translate(948 87)">
+    <circle cx="7" cy="7" r="5"/><circle cx="23" cy="13" r="4"/><circle cx="10" cy="23" r="3"/>
+  </g>
+  <text class="line" x="756" y="139">Supercluster groups</text>
+  <text class="line" x="756" y="166">points by zoom level</text>
+  <rect x="734" y="220" width="270" height="126" rx="14" class="end"/>
+  <text class="name" x="756" y="257">Listing cards</text>
+  <g class="glyph" stroke="#167453" transform="translate(948 237)">
+    <path d="M2 3h24M2 13h24M2 23h24"/>
+  </g>
+  <text class="line" x="756" y="289">React displays up to</text>
+  <text class="line" x="756" y="316">12 results per page</text>
+</svg>
